@@ -15,7 +15,7 @@ module mac32_tb;
 	always #500 clk = ~clk;
 
 	initial begin
-		reset = 1;
+		reset = 0;
 		mac_en = 0;
 		acc_clear = 0;
 		operand_a = 0;
@@ -23,7 +23,7 @@ module mac32_tb;
 		expected = 0;
 		failed = 0;
 
-		#1000 reset = 0;
+		#1000 reset = 1;
 
 		//case 1: positive multiplication
 		#1000;

@@ -6,7 +6,7 @@ module mac32(acc, CLK, RST, EN, clear_acc, a, b);
 	wire signed[63:0] ab;
 	assign ab = a * b;
 
-	always @(posedge CLK or posedge RST) begin
+	always @(posedge CLK or negedge RST) begin
 		if(RST)
 			acc <= 64'd0;
 		else if(clear_acc)
