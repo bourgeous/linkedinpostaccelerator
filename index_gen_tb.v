@@ -1,0 +1,88 @@
+`timescale 1ns/1ns
+`include "common_defines.v"
+module index_gen_tb;
+    reg clk, nrst, enable;
+    reg[`WORD] input_fmap_x, input_fmap_y, input_fmap_base;
+    reg[`WORD] ker_x, ker_y, ker_base;
+    reg[`WORD] bias_base;
+    reg[`WORD] output_fmap_base;
+    reg[`WORD] expected;
+
+    wire[`WORD] input_fmap_addr_req;
+    wire[`WORD] kernel_addr_req;
+    wire[`WORD] output_fmap_addr_req;
+    wire[`WORD] bias_addr_req;
+
+
+    index_gen DUT(
+    .clk_i(clk),
+    .nrst_i(nrst),
+    .enable_i(enable),
+    .input_fmap_x_i(input_fmap_x),
+    .input_fmap_y_i(input_fmap_y),
+    .input_fmap_base_addr_i(input_fmap_base),
+    .kernel_x_i(ker_x),
+    .kernel_y_i(ker_y),
+    .kernel_base_addr_i(ker_base),
+    .bias_base_addr_i(bias_base),
+    .output_fmap_base_addr_i(output_fmap_base),
+
+    .input_fmap_addr_o(input_fmap_addr_req),
+    .kernel_addr_o(kernel_addr_req),
+    .output_fmap_addr_o(output_fmap_addr_req),
+    .bias_addr_o(bias_addr_req)
+    );
+
+
+	initial clk = 1;
+	always #5 clk = ~clk;
+
+    initial begin
+        #5;
+        nrst = 0;
+        enable = 0;
+
+        input_fmap_x = 3;
+        input_fmap_y = 3;
+        input_fmap_base = 32'h1000;
+
+        ker_x = 2;
+        ker_y = 2;
+        ker_base = 32'h2000;
+
+        bias_base = 32'h3000;
+        output_fmap_base = 32'h4000;
+
+        #10
+        enable = 1;
+        nrst = 1;
+        #10
+        if(kernel_addr_req !== ker_base) begin
+            $display("KER FAIL: expected %0h, got %0h at %0t", ker_base, kernel_addr_req, $time);
+        end
+        if(input_fmap_addr_req !== input_fmap_base) begin
+            $display("FMAP FAIL: expected %0h, got %0h at %0t", input_fmap_base, input_fmap_addr_req, $time);
+        end
+        #10
+        if(kernel_addr_req !== ker_base + 2) begin
+            $display("KER FAIL: expected %0h, got %0h at %0t", ker_base + 2, kernel_addr_req, $time);
+        end
+        if(input_fmap_addr_req !== input_fmap_base + 1) begin
+            $display("FMAP FAIL: expected %0h, got %0h at %0t", input_fmap_base + 1, input_fmap_addr_req, $time);
+        end
+        #10
+        if(kernel_addr_req !== ker_base + 1) begin
+            $display("KER FAIL: expected %0h, got %0h at %0t", ker_base + 1, kernel_addr_req, $time);
+        end
+        if(input_fmap_addr_req !== input_fmap_base + 2) begin
+            $display("FMAP FAIL: expected %0h, got %0h at %0t", input_fmap_base + 2, input_fmap_addr_req, $time);
+        end
+        #10
+        if(kernel_addr_req !== ker_base + 3) begin
+            $display("KER FAIL: expected %0h, got %0h at %0t", ker_base + 3, kernel_addr_req, $time);
+        end
+        if(input_fmap_addr_req !== input_fmap_base + 3) begin
+            $display("FMAP FAIL: expected %0h, got %0h at %0t", input_fmap_base + 3, input_fmap_addr_req, $time);
+        end
+    end
+endmodule
