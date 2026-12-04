@@ -12,6 +12,7 @@ module index_gen_tb;
     wire[`WORD] kernel_addr_req;
     wire[`WORD] output_fmap_addr_req;
     wire[`WORD] bias_addr_req;
+    wire ker_done, fmap_done;
 
 
     index_gen DUT(
@@ -30,7 +31,9 @@ module index_gen_tb;
     .input_fmap_addr_o(input_fmap_addr_req),
     .kernel_addr_o(kernel_addr_req),
     .output_fmap_addr_o(output_fmap_addr_req),
-    .bias_addr_o(bias_addr_req)
+    .bias_addr_o(bias_addr_req),
+    .ker_done_o(ker_done),
+    .fmap_done_o(fmap_done)
     );
 
 

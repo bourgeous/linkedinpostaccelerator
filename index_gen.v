@@ -15,7 +15,9 @@ module index_gen(
     output reg[`WORD] input_fmap_addr_o,
     output reg[`WORD] kernel_addr_o,
     output reg[`WORD] output_fmap_addr_o,
-    output reg[`WORD] bias_addr_o
+    output reg[`WORD] bias_addr_o,
+    output reg ker_done_o,
+    output reg fmap_done_o
 
 );
     // keeps track of top left corner of fmap
@@ -50,11 +52,14 @@ module index_gen(
             output_fmap_addr_delay <= output_fmap_base_addr_i;
             bias_addr_o <= bias_base_addr_i;
             bias_addr_delay <= bias_base_addr_i;
+            ker_done_o <= 0;
+            fmap_done_o <= 0;
         end 
         else if(enable_i) begin
             output_fmap_addr_o <= output_fmap_addr_delay;
             bias_addr_o <= bias_addr_delay;
-            
+            ker_done_o <= ker_done;
+            fmap_done_o <= fmap_done;
             //get next kernel weight, should increment along y axis
             //unless at edge of kernel, then increment x. Then, if at edge of x reset both to 0
 
