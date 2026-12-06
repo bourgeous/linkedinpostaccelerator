@@ -153,7 +153,7 @@ module mac32_tb;
 			$display("PASS: case 9, expected %0d, got %0d", expected, accumulator);
 
 		//case 10: reset
-		reset = 1;
+		reset = 0;
 		#10;
 		expected = 0;
 		if(accumulator !== expected) begin

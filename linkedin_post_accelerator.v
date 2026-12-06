@@ -27,6 +27,7 @@ module linkedin_post_accelerator(
 
     reg[`WORD] output_fmap_addr_delay [0:2];
     reg[2:0] output_fmap_valid_delay;
+    reg[2:0] clear_delay, en_delay;
     wire en = |enable_reg;
 
     wire ker_done, fmap_done;
@@ -51,20 +52,22 @@ module linkedin_post_accelerator(
         .ker_done_o(ker_done),
         .fmap_done_o(fmap_done)
     );
+    
+    wire mac_en    = en_delay[2];
+    wire mac_clear = clear_delay[2] | ~en_delay[2]; // also zero acc while idle
 
     wire signed[63:0] mac_out;
     mac32 epic_mac (
         .acc(mac_out),
         .CLK(clk_i),
         .RST(nrst_i),
-        .EN(en),
-        .clear_acc(ker_done),
+        .EN(mac_en),
+        .clear_acc(mac_clear),
         .a(input_fmap_data),
         .b(kernel_data)
     );
 
-    
-    //DFFs on inputs/outputs
+    //DFFs on inputs/outputs (free-running so the pipeline always flushes)
     always @(posedge clk_i) begin
         if(~nrst_i) begin
             input_fmap_data <= 0;
@@ -75,25 +78,32 @@ module linkedin_post_accelerator(
             output_fmap_addr_delay[0] <= 0;
             output_fmap_addr_delay[1] <= 0;
             output_fmap_addr_delay[2] <= 0;
+            output_fmap_addr_o <= 0;
             output_fmap_valid_delay <= 0;
             output_fmap_valid_o <= 0;
+            clear_delay <= 0;
+            en_delay <= 0;
         end
-        else if (en) begin
+        else begin
             input_fmap_data <= input_fmap_data_i;
             kernel_data <= kernel_data_i;
             bias_data_delay <= bias_data_i;
             bias_data <= bias_data_delay;
-            output_fmap_data_o <= bias_data + mac_out;
+            output_fmap_data_o <= bias_data + mac_out[`WORD];
 
             output_fmap_addr_delay[0] <= output_fmap_addr_req;
             output_fmap_addr_delay[1] <= output_fmap_addr_delay[0];
             output_fmap_addr_delay[2] <= output_fmap_addr_delay[1];
             output_fmap_addr_o <= output_fmap_addr_delay[2];
 
-            output_fmap_valid_delay[0] <= fmap_done;
+            // one valid per WINDOW (ker_done), not once per frame (fmap_done)
+            output_fmap_valid_delay[0] <= ker_done;
             output_fmap_valid_delay[1] <= output_fmap_valid_delay[0];
             output_fmap_valid_delay[2] <= output_fmap_valid_delay[1];
             output_fmap_valid_o <= output_fmap_valid_delay[2];
+
+            clear_delay <= {clear_delay[1:0], ker_done};
+            en_delay    <= {en_delay[1:0], en};
         end
     end
     //control regs
@@ -121,7 +131,7 @@ module linkedin_post_accelerator(
                     `KERNEL_BASE_ADDR :     kernel_base_addr <= ctrl_reg_data_i; 
                     `BIAS_BASE_ADDR :       bias_base_addr <= ctrl_reg_data_i; 
                     `OUTPUT_FMAP_BASE_ADDR: output_fmap_base_addr <= ctrl_reg_data_i; 
-                    default: ;//do nothing :)
+                    default: ;
                 endcase
             end
         end

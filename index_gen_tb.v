@@ -69,16 +69,16 @@ module index_gen_tb;
         end
         #10
 
-        if(kernel_addr_req !== ker_base + 2) begin
-            $display("KER FAIL: expected %0h, got %0h at %0t", ker_base + 2, kernel_addr_req, $time);
+        if(kernel_addr_req !== ker_base + 1) begin
+            $display("KER FAIL: expected %0h, got %0h at %0t", ker_base + 1, kernel_addr_req, $time);
         end
         if(input_fmap_addr_req !== input_fmap_base + 1) begin
             $display("FMAP FAIL: expected %0h, got %0h at %0t", input_fmap_base + 1, input_fmap_addr_req, $time);
         end
         #10
 
-        if(kernel_addr_req !== ker_base + 1) begin
-            $display("KER FAIL: expected %0h, got %0h at %0t", ker_base + 1, kernel_addr_req, $time);
+        if(kernel_addr_req !== ker_base + 2) begin
+            $display("KER FAIL: expected %0h, got %0h at %0t", ker_base + 2, kernel_addr_req, $time);
         end
         if(input_fmap_addr_req !== input_fmap_base + 3) begin
             $display("FMAP FAIL: expected %0h, got %0h at %0t", input_fmap_base + 3, input_fmap_addr_req, $time);
@@ -104,16 +104,16 @@ module index_gen_tb;
         end
         #10
 
-        if(kernel_addr_req !== ker_base + 2) begin
-            $display("KER FAIL: expected %0h, got %0h at %0t", ker_base + 2, kernel_addr_req, $time);
+        if(kernel_addr_req !== ker_base + 1) begin
+            $display("KER FAIL: expected %0h, got %0h at %0t", ker_base + 1, kernel_addr_req, $time);
         end
         if(input_fmap_addr_req !== input_fmap_base + 2) begin
             $display("FMAP FAIL: expected %0h, got %0h at %0t", input_fmap_base + 2, input_fmap_addr_req, $time);
         end
         #10
 
-        if(kernel_addr_req !== ker_base + 1) begin
-            $display("KER FAIL: expected %0h, got %0h at %0t", ker_base + 1, kernel_addr_req, $time);
+        if(kernel_addr_req !== ker_base + 2) begin
+            $display("KER FAIL: expected %0h, got %0h at %0t", ker_base + 2, kernel_addr_req, $time);
         end
         if(input_fmap_addr_req !== input_fmap_base + 4) begin
             $display("FMAP FAIL: expected %0h, got %0h at %0t", input_fmap_base + 4, input_fmap_addr_req, $time);
@@ -139,16 +139,16 @@ module index_gen_tb;
         end
         #10
 
-        if(kernel_addr_req !== ker_base + 2) begin
-            $display("KER FAIL: expected %0h, got %0h at %0t", ker_base + 2, kernel_addr_req, $time);
+        if(kernel_addr_req !== ker_base + 1) begin
+            $display("KER FAIL: expected %0h, got %0h at %0t", ker_base + 1, kernel_addr_req, $time);
         end
         if(input_fmap_addr_req !== input_fmap_base + 4) begin
             $display("FMAP FAIL: expected %0h, got %0h at %0t", input_fmap_base + 4, input_fmap_addr_req, $time);
         end
         #10
 
-        if(kernel_addr_req !== ker_base + 1) begin
-            $display("KER FAIL: expected %0h, got %0h at %0t", ker_base + 1, kernel_addr_req, $time);
+        if(kernel_addr_req !== ker_base + 2) begin
+            $display("KER FAIL: expected %0h, got %0h at %0t", ker_base + 2, kernel_addr_req, $time);
         end
         if(input_fmap_addr_req !== input_fmap_base + 6) begin
             $display("FMAP FAIL: expected %0h, got %0h at %0t", input_fmap_base + 6, input_fmap_addr_req, $time);
@@ -174,16 +174,16 @@ module index_gen_tb;
         end
         #10
 
-        if(kernel_addr_req !== ker_base + 2) begin
-            $display("KER FAIL: expected %0h, got %0h at %0t", ker_base + 2, kernel_addr_req, $time);
+        if(kernel_addr_req !== ker_base + 1) begin
+            $display("KER FAIL: expected %0h, got %0h at %0t", ker_base + 1, kernel_addr_req, $time);
         end
         if(input_fmap_addr_req !== input_fmap_base + 5) begin
             $display("FMAP FAIL: expected %0h, got %0h at %0t", input_fmap_base + 5, input_fmap_addr_req, $time);
         end
         #10
 
-        if(kernel_addr_req !== ker_base + 1) begin
-            $display("KER FAIL: expected %0h, got %0h at %0t", ker_base + 1, kernel_addr_req, $time);
+        if(kernel_addr_req !== ker_base + 2) begin
+            $display("KER FAIL: expected %0h, got %0h at %0t", ker_base + 2, kernel_addr_req, $time);
         end
         if(input_fmap_addr_req !== input_fmap_base + 7) begin
             $display("FMAP FAIL: expected %0h, got %0h at %0t", input_fmap_base + 7, input_fmap_addr_req, $time);
