@@ -15,7 +15,9 @@ module index_gen(
     output reg[`WORD] input_fmap_addr_o,
     output reg[`WORD] kernel_addr_o,
     output reg[`WORD] output_fmap_addr_o,
-    output reg[`WORD] bias_addr_o
+    output reg[`WORD] bias_addr_o,
+    output reg ker_done_o,
+    output reg fmap_done_o
 
 );
     // keeps track of top left corner of fmap
@@ -50,11 +52,14 @@ module index_gen(
             output_fmap_addr_delay <= output_fmap_base_addr_i;
             bias_addr_o <= bias_base_addr_i;
             bias_addr_delay <= bias_base_addr_i;
+            ker_done_o <= 0;
+            fmap_done_o <= 0;
         end 
         else if(enable_i) begin
             output_fmap_addr_o <= output_fmap_addr_delay;
             bias_addr_o <= bias_addr_delay;
-            
+            ker_done_o <= ker_done;
+            fmap_done_o <= fmap_done;
             //get next kernel weight, should increment along y axis
             //unless at edge of kernel, then increment x. Then, if at edge of x reset both to 0
 
@@ -69,11 +74,11 @@ module index_gen(
                 end
             end
 
-            kernel_addr_o <= kernel_base_addr_i + curr_kernel_x + (curr_kernel_y * kernel_x_i);
+            kernel_addr_o <= kernel_base_addr_i + (curr_kernel_x * kernel_y_i) + curr_kernel_y; // row-major, kernel_y_i = kernel width
             //x y flop because of how matrix multiplication is done.
             input_fmap_addr_o <= input_fmap_base_addr_i + 
-                    (curr_input_fmap_x + curr_input_fmap_y * input_fmap_y_i) + //actual base
-                    (curr_kernel_y) + (curr_kernel_x * input_fmap_y_i); //offset from kernel
+                    (curr_input_fmap_x + curr_input_fmap_y * input_fmap_x_i) + //actual base (row stride = fmap width)
+                    (curr_kernel_y) + (curr_kernel_x * input_fmap_x_i); //offset from kernel
 
             if(ker_done)begin
                 //get new input fmap, should increment along x axis
