@@ -12,3 +12,5 @@
 `define KERNEL_BASE_ADDR        `KERNEL_Y_ADDR + 4
 `define BIAS_BASE_ADDR          `KERNEL_BASE_ADDR + 4
 `define OUTPUT_FMAP_BASE_ADDR   `BIAS_BASE_ADDR + 4
+
+`define OPTIMIZED 1

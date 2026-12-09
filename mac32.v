@@ -1,6 +1,36 @@
-// Active-LOW async reset (matches nrst_i used everywhere else in the design).
-// clear_acc means: "the product on a/b right now is the FIRST of a new window",
-// so acc restarts from ab (or 0 if EN is low).
+`include "common_defines.v"
+`ifdef OPTIMIZED
+module mac32(acc, CLK, RST, EN, clear_acc, a, b);
+	input CLK, RST, EN, clear_acc;
+	input signed[31:0] a, b;
+	output reg signed[63:0] acc;
+
+	reg signed[63:0] ab_r;
+	reg en_r, clr_r;
+
+	always @(posedge CLK or negedge RST) begin
+		if(!RST) begin
+			ab_r  <= 64'd0;
+			en_r  <= 1'b0;
+			clr_r <= 1'b0;
+		end
+		else begin
+			ab_r  <= a * b;
+			en_r  <= EN;
+			clr_r <= clear_acc;
+		end
+	end
+
+	always @(posedge CLK or negedge RST) begin
+		if(!RST)
+			acc <= 64'd0;
+		else if(clr_r)
+			acc <= en_r ? ab_r : 64'd0;
+		else if(en_r)
+			acc <= acc + ab_r;
+	end
+endmodule
+`else
 module mac32(acc, CLK, RST, EN, clear_acc, a, b);
 	input CLK, RST, EN, clear_acc;
 	input signed[31:0] a, b;
@@ -21,3 +51,4 @@ module mac32(acc, CLK, RST, EN, clear_acc, a, b);
 			acc <= acc + ab;
 	end
 endmodule
+`endif

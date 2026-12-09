@@ -53,7 +53,7 @@ set_attribute power_optimization_effort low
 
 #### Step 5 ####
 ##This synthesizes your code
-set_attribute max_cpus_per_server 1
+set_attribute max_cpus_per_server 8
 syn_gen
 syn_map
 syn_opt
